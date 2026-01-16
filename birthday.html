@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Magical Letter</title>
+
+<style>
+.birthday {
+    font-size: 36px;
+    margin-bottom: 20px;
+    color: #f5e6c8; /* This makes the text visible! */
+    animation: fadeIn 2s ease forwards;
+    text-shadow: 0 0 10px rgba(245, 230, 200, 0.5);
+}
+
+.container {
+    text-align: center;
+    color: #f5e6c8;
+}
+
+.heading {
+    font-size: 28px;
+    margin-bottom: 15px;
+    letter-spacing: 2px;
+}
+
+.tap {
+    margin-top: 10px;
+    opacity: 0.8;
+    font-size: 14px;
+}
+
+.envelope {
+    width: 280px;
+    cursor: pointer;
+}
+
+.hidden {
+    display: none;
+}
+
+.scene {
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.birthday {
+    font-size: 36px;
+    margin-bottom: 20px;
+    animation: fadeIn 2s ease forwards;
+}
+
+.letter {
+    width: 300px;
+    position: relative;
+    box-shadow: 0 0 40px rgba(255,200,120,0.6);
+}
+
+.candles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.candle {
+    width: 20px;
+    height: 40px;
+    background: gold;
+    position: absolute;
+    animation: glow 2s infinite alternate;
+}
+
+.candle:nth-child(1){top:-20px; left:20px;}
+.candle:nth-child(2){top:-20px; right:20px;}
+.candle:nth-child(3){bottom:-20px; left:20px;}
+.candle:nth-child(4){bottom:-20px; right:20px;}
+
+@keyframes glow {
+    from {box-shadow: 0 0 5px gold;}
+    to {box-shadow: 0 0 20px gold;}
+}
+
+@keyframes fadeIn {
+    from {opacity:0; transform: translateY(-10px);}
+    to {opacity:1; transform: translateY(0);}
+}
+
+.quill {
+    position: absolute;
+    width: 60px;
+    top: 10%;
+    left: -80px;
+    animation: write 12s linear forwards;
+}
+
+@keyframes write {
+    0% {left:-80px; top:10%;}
+    100% {left:80%; top:80%;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="start">
+    <div class="heading">A Letter From Hogwarts School of Witchcraft and Wizardry</div>
+    <img src="envelope_closed.jpg" class="envelope" onclick="openMagic()">
+    <div class="tap">Tap to View</div>
+</div>
+
+<div class="scene hidden" id="scene">
+    <div class="birthday">Happy Birthday<br>Sritama</div>
+
+    <div class="letter">
+        <img src="letter_blank.jpg" id="letterImg" width="100%">
+        <img src="https://www.pngkit.com/png/full/22-225914_quill-pen-png-transparent-fountain-pen-vector-free.png" class="quill">
+        <div class="candles">
+            <div class="candle"></div>
+            <div class="candle"></div>
+            <div class="candle"></div>
+            <div class="candle"></div>
+        </div>
+    </div>
+</div>
+
+<audio id="music">
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function openMagic(){
+    document.getElementById("start").innerHTML =
+        '<img src="envelope_open.jpg" class="envelope">';
+    
+    const music = document.getElementById("music");
+    music.volume = 0.7;
+    music.play();
+
+    setTimeout(()=>{
+        document.getElementById("start").classList.add("hidden");
+        document.getElementById("scene").classList.remove("hidden");
+        // Update the quill source here if the one in HTML is broken
+        document.querySelector(".quill").src = "https://www.pngkit.com/png/full/22-225914_quill-pen-png-transparent-fountain-pen-vector-free.png";
+    }, 1000);
+
+    setTimeout(()=>{
+        document.getElementById("letterImg").src = "letter_final.jpg";
+    }, 5000); // Changed from 12000 to 5000 so it loads in 5 seconds
+}
+</script>
+
+</body>
+</html>
